@@ -1,0 +1,4 @@
+interface:
+  display_name: "GEO 证据工程"
+  short_description: "构建问题库、证据页、测量体系与治理一体化的 GEO 方案"
+  default_prompt: "使用 $engineer-geo-evidence 审计这个品牌的 AI 搜索证据，并建立可测量的 GEO 方案。"

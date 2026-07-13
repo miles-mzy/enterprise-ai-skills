@@ -1,0 +1,4 @@
+interface:
+  display_name: "企业知识系统设计"
+  short_description: "设计可治理、可评测、可实施并且能持续更新的企业知识系统方案"
+  default_prompt: "使用 $design-enterprise-knowledge-system 把这些数据源和业务场景设计成可实施的企业知识系统。"
