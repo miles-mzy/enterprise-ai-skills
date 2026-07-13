@@ -1,4 +1,4 @@
 interface:
   display_name: "Agent Harness 设计"
-  short_description: "把组织规则、权限、状态和验证机制编译进 Agent 工作流"
-  default_prompt: "使用 $design-agent-harness 把这条业务流程设计成受治理、可验证的 Agent Harness。"
+  short_description: "把一条流程编译成可验证、可恢复的 Agent Harness"
+  default_prompt: "使用 $design-agent-harness 为这条已明确的业务流程编写法典、对象契约、权限、状态、判定阶梯和恢复机制，并输出完整 Harness 规格。"

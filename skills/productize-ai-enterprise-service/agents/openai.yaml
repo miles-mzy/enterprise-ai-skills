@@ -1,4 +1,4 @@
 interface:
   display_name: "AI 企业服务产品化"
-  short_description: "把个人能力收束成可销售、可交付并可复用的企业 AI 服务"
-  default_prompt: "使用 $productize-ai-enterprise-service 把我的能力设计成聚焦、可复用的企业 AI 服务。"
+  short_description: "把已有能力收束成一个可销售、可验收的企业服务"
+  default_prompt: "使用 $productize-ai-enterprise-service 从我的能力、客户和案例中只选择一个服务方向，并输出包含成交、报价、交付、复用和停止条件的企业 AI 服务蓝图。"
