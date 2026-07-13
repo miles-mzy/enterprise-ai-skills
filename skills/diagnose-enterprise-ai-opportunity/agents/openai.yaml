@@ -1,4 +1,4 @@
 interface:
   display_name: "企业 AI 机会诊断"
-  short_description: "从业务痛点识别高价值 AI 场景并定义可验收的首个项目"
-  default_prompt: "使用 $diagnose-enterprise-ai-opportunity 诊断这个企业真正的 AI 机会，并定义一个可验证的首个项目。"
+  short_description: "把模糊 AI 需求收束成一份首个项目决策书"
+  default_prompt: "使用 $diagnose-enterprise-ai-opportunity 穿透这项企业 AI 需求，决定第一个值得做的项目，并按模板输出首个项目决策书。"
