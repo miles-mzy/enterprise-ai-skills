@@ -1,0 +1,4 @@
+interface:
+  display_name: "企业 AI 项目交付"
+  short_description: "管理企业 AI 项目的诊断、方案、试点、验收和交接"
+  default_prompt: "使用 $deliver-enterprise-ai-engagement 初始化并管理这个企业 AI 项目，按阶段维护项目文件、专业轨道、质量门禁和客户验收。"

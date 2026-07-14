@@ -1,6 +1,6 @@
 ---
 name: diagnose-enterprise-ai-opportunity
-description: 把企业提出的“想做 AI、知识库、Agent、自动化或培训”还原成可验证的业务问题，并产出一份首个项目决策书。适用于售前访谈、客户需求混乱、多个场景争抢预算、无法确定 RAG 或 Agent 是否必要、需要定义 MVP 与验收标准的情况。不用于详细技术架构、正式报价、合同编写或直接实施。
+description: 把企业提出的“想做 AI、知识库、Agent、自动化或培训”还原成可验证的业务问题，并产出一份首个项目决策书。适用于售前访谈、正式客户项目的发现阶段、多个场景争抢预算、无法确定 RAG 或 Agent 是否必要、需要定义 MVP 与验收标准的情况。不用于详细技术架构、正式报价、合同编写或直接实施。
 ---
 
 # 企业 AI 机会诊断
@@ -88,6 +88,19 @@ description: 把企业提出的“想做 AI、知识库、Agent、自动化或�
 
 按 [references/first-project-template.md](references/first-project-template.md) 输出，不要另造格式。
 
+## 商用项目写入
+
+若当前工作由 `deliver-enterprise-ai-engagement` 管理：
+
+1. 先读取 `00-project-control/project-profile.md`、`99-evidence/source-register.md` 和已有访谈记录；
+2. 将流程现状写入 `01-discovery/current-state.md`；
+3. 将候选场景及证据写入 `01-discovery/opportunity-scorecard.md`；
+4. 将最终判断写入 `01-discovery/first-project-decision.md`；
+5. 在 `delivery-register.md` 登记版本、状态和客户审核人；
+6. 运行总控 Skill 的 `validate_engagement.py --stage discovery`。
+
+校验通过只表示材料完整。客户批准记录完成后，才能挂载专业轨道。
+
 ## 必须给出的三类结论
 
 - 推荐：现在应该做什么，先做到哪里。
@@ -113,6 +126,7 @@ description: 把企业提出的“想做 AI、知识库、Agent、自动化或�
 
 ## 路由
 
+- 正式企业客户项目需要统一治理：先使用 `deliver-enterprise-ai-engagement` 初始化项目。
 - 已确定要建设企业知识系统：转到 `design-enterprise-knowledge-system`。
 - 已确定一条流程需要 Agent 执行：转到 `design-agent-harness`。
 - 要把能力包装成对外服务：转到 `productize-ai-enterprise-service`。

@@ -1,6 +1,6 @@
 ---
 name: design-enterprise-knowledge-system
-description: 把企业分散的文档、数据库、访谈、销售客服经验和事实证据设计成可追溯、可检索、可维护的知识系统，并产出知识架构与评测方案。适用于企业 RAG、LLM Wiki、内部知识库、私有 AI、知识迁移、检索失败诊断和知识治理。不用于直接写文章、直接部署向量数据库或替代具体系统实施。
+description: 把企业分散的文档、数据库、访谈、销售客服经验和事实证据设计成可追溯、可检索、可维护的知识系统，并产出知识架构与评测方案。适用于企业 RAG、LLM Wiki、内部知识库、私有 AI、知识迁移、检索失败诊断、知识治理和正式客户项目的 RAG 方案阶段。不用于直接写文章、直接部署向量数据库或替代具体系统实施。
 ---
 
 # 企业知识系统设计
@@ -108,6 +108,17 @@ description: 把企业分散的文档、数据库、访谈、销售客服经验�
 
 使用 [references/system-blueprint-template.md](references/system-blueprint-template.md)，必须给出从文件目录、混合搜索到完整 RAG 的分阶段路线，不默认一步到位。
 
+## 商用项目写入
+
+若当前项目由 `deliver-enterprise-ai-engagement` 管理，先确认项目档案中的 `track: rag`，再将方案分别写入：
+
+- `02-solution-design/knowledge-scope.md`：问题集、知识对象、实时边界和拒答；
+- `02-solution-design/source-and-ingestion-design.md`：来源、解析、语义单元、元数据和更新；
+- `02-solution-design/retrieval-and-evaluation-design.md`：查询路由、召回、重排、测试集和验收；
+- `02-solution-design/knowledge-governance.md`：权威、权限、冲突、更新、事故和死亡条款。
+
+同步更新来源台账、风险决策台账和交付台账。方案完成后运行总控 Skill 的 `validate_engagement.py --stage design`。校验和客户方案评审都通过后，才进入试点。
+
 ## 架构判断
 
 - 抽象一定会泄漏：保留原始来源和可追溯路径。
@@ -119,6 +130,7 @@ description: 把企业分散的文档、数据库、访谈、销售客服经验�
 
 ## 路由
 
+- 正式客户交付：由 `deliver-enterprise-ai-engagement` 管理项目目录和阶段门禁。
 - 还不知道企业第一个场景：转到 `diagnose-enterprise-ai-opportunity`。
 - 知识要进入多步 Agent 流程：转到 `design-agent-harness`。
 - 知识库用于 AI 搜索事实与引用：转到 `engineer-geo-evidence`。

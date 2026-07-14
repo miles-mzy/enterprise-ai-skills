@@ -1,86 +1,129 @@
-# 企业 AI Skills
+# 企业 AI 项目交付工具包
 
-这是 Miles 根据企业 RAG、知识治理、Agent Harness、GEO 实战和架构师系列资料整理的一组 Codex Skills。
+这是 Miles 面向企业客户的 AI 咨询与项目交付工具包。它以 Markdown 为源文件，把售前诊断、项目立项、专业方案、受控试点、客户验收和运行交接放进同一套可追溯流程。
 
-这套 Skills 不提供宽泛的“AI 方法论”。每个 Skill 只解决一种决策，并交付一份固定格式的蓝图。
+工具包整合了企业 RAG、知识治理、Agent Harness、Loop Engineering、GEO 实战和架构师系列中的方法。每项方法最终都要落到稳定交付、复核和验收，完整的方案文档只是其中一环。
 
-## 能力链
+## 交付架构
 
 ```text
-企业提出 AI 需求
-        |
-        v
-首个项目决策书
-        |
-        +--> 企业知识系统蓝图
-        +--> Agent Harness 规格
-        +--> 企业 AI 服务蓝图
-        +--> GEO 证据与测量计划
+内部服务设计
+productize-ai-enterprise-service
+              |
+              v
+企业 AI 项目总控
+deliver-enterprise-ai-engagement
+              |
+              v
+发现与首个项目决策
+diagnose-enterprise-ai-opportunity
+              |
+      +-------+-------+
+      |       |       |
+      v       v       v
+     RAG    Agent    GEO
+知识系统设计  Harness  证据工程
+      |       |       |
+      +-------+-------+
+              v
+       试点、验收与交接
 ```
 
-先使用 `diagnose-enterprise-ai-opportunity` 判断问题是否值得做、应使用哪一层方案。方向明确后，再进入对应的专业 Skill。
+正式客户项目始终由 `deliver-enterprise-ai-engagement` 管理。三个专业 Skill 只负责各自轨道的领域判断，不能脱离项目范围、证据、变更和验收机制独立运行。
 
-## Skills 列表
+## Skills
 
-| Skill | 适合解决的问题 | 唯一交付物 |
+| Skill | 商用职责 | 主要产物 |
 |---|---|---|
-| `diagnose-enterprise-ai-opportunity` | 企业说想做 AI、RAG、Agent 或培训，但真实问题和优先级尚不清楚 | 首个项目决策书 |
-| `design-enterprise-knowledge-system` | 已确定要把分散资料和业务事实变成可检索、可维护的知识系统 | 企业知识系统蓝图 |
-| `design-agent-harness` | 已有明确流程，需要把规则、权限、状态、验证和恢复编译进 Agent | Agent Harness 规格 |
-| `productize-ai-enterprise-service` | 已有能力或方法，需要收束成一个可卖、可交付、可复用的企业服务 | 企业 AI 服务蓝图 |
-| `engineer-geo-evidence` | 需要改善品牌在 AI 答案中的事实、来源、提及和引用，并能重复测量 | GEO 证据与测量计划 |
+| `deliver-enterprise-ai-engagement` | 初始化项目、控制生命周期、挂载专业轨道、执行阶段检查 | 完整客户项目目录 |
+| `diagnose-enterprise-ai-opportunity` | 发现真实业务问题，决定首个项目和最低够用方案 | 首个项目决策书 |
+| `design-enterprise-knowledge-system` | 设计知识范围、摄入、检索、评测和治理 | RAG 专业方案包 |
+| `design-agent-harness` | 设计流程契约、法典、权限、运行和判定阶梯 | Agent 专业方案包 |
+| `engineer-geo-evidence` | 设计问题集、证据资产、平台基线、实验和治理 | GEO 专业方案包 |
+| `productize-ai-enterprise-service` | 供 Miles 在项目外设计客户、报价、产品阶梯和复用方式 | 内部服务蓝图 |
 
-## 与一般模板的区别
+## 快速开始
 
-- **先定义什么算对**：验收规则在产出之前确定，不能看到结果后再迁就修改。
-- **从对象和契约下手**：拆清输入、判断、动作、角色、状态、证据和异常路径。
-- **保留现实反馈**：原始来源、运行轨迹、失败样本和平台回答都应可追溯。
-- **把判断放到合适层级**：确定性检查优先，模型评审和人工判断用于高价值模糊问题。
-- **默认系统会衰减**：每套方案都包含更新、日落、停止或重构条件。
-- **人与 Agent 分开设计**：机器依靠法典运行，人需要角色、胜利条件、反馈和决策空间。
-
-## 目录结构
-
-```text
-skills/
-  <skill-name>/
-    SKILL.md            # 触发条件、主流程、交付物和边界
-    agents/openai.yaml  # Codex 中的显示名称和默认提示
-    references/         # 评分卡、方法模块和可直接填写的模板
-```
-
-`SKILL.md` 只保留执行主线。需要深入判断时，Agent 再读取对应的 `references/`，避免一次加载全部材料。
-
-## 安装
-
-克隆仓库：
+克隆并安装全部 Skills：
 
 ```bash
 git clone https://github.com/miles-mzy/enterprise-ai-skills.git
 cd enterprise-ai-skills
-```
-
-安装单个 Skill：
-
-```bash
-cp -R skills/diagnose-enterprise-ai-opportunity ~/.codex/skills/
-```
-
-安装全部 Skills：
-
-```bash
 cp -R skills/* ~/.codex/skills/
 ```
 
-安装后重启或刷新 Codex，让系统重新读取 Skill 信息。
+初始化客户项目：
 
-## 使用原则
+```bash
+python skills/deliver-enterprise-ai-engagement/scripts/init_engagement.py \
+  --output ~/Projects/client-ai-project \
+  --project-name "企业知识系统试点" \
+  --client "客户名称" \
+  --owner "Miles"
+```
 
-- 输入不足时列出待验证假设，不虚构客户数据、ROI、案例和行业基准。
-- 一个 Skill 一次只处理一个项目、流程、服务或品牌范围。
-- 涉及生产写入、资金、客户沟通、隐私和不可逆操作时，必须保留人工审批。
-- 交付物要包含推荐、排除、验证和停止条件，不只给正向建议。
-- 仓库不收录客户密钥、内部接口、敏感数据和可识别的客户案例。
+完成发现阶段后挂载专业轨道：
+
+```bash
+python skills/deliver-enterprise-ai-engagement/scripts/add_delivery_track.py \
+  --project-dir ~/Projects/client-ai-project \
+  --track rag
+```
+
+执行阶段检查：
+
+```bash
+python skills/deliver-enterprise-ai-engagement/scripts/validate_engagement.py \
+  --project-dir ~/Projects/client-ai-project \
+  --stage design
+```
+
+`--track` 支持 `rag`、`agent` 和 `geo`。校验器会检查阶段文件、专业轨道和未完成占位符；使用 `--json` 可输出结构化结果。
+
+## 项目目录
+
+```text
+client-ai-project/
+  00-project-control/       # 范围、交付、角色、数据访问、风险、变更和周报
+  01-discovery/             # 访谈、现状、机会评分和首个项目决策
+  02-solution-design/       # RAG、Agent 或 GEO 专业方案
+  03-pilot-and-validation/  # 测试计划、运行轨迹和验收报告
+  04-handover/              # 运行手册、培训、资产交接和最终报告
+  99-evidence/              # 来源台账、原始证据位置和工作材料
+```
+
+项目默认从 `track: undecided` 开始。完成发现和客户立项后才能挂载一个专业轨道。第二条轨道必须作为独立项目或正式范围变更处理。
+
+## 四个阶段门禁
+
+| 阶段 | 核心问题 | 退出条件 |
+|---|---|---|
+| 发现 | 问题是否真实、值得解决、能够验证 | 有基线、负责人、验收人、证据和停止条件 |
+| 方案 | 对象、规则、数据、权限和评测是否可实施 | 范围与验收规则先于试点冻结 |
+| 试点 | 方案能否在真实受控样本中成立 | 完整记录成功、失败、拒答、异常和分母 |
+| 交接 | 客户能否独立运行和维护 | 责任、资产、风险、培训和死亡条款完成转移 |
+
+自动校验只确认文件和占位符完整，不替代客户批准、业务验收和专业判断。
+
+## 商用原则
+
+- 客户原话、系统事实、顾问推断和正式决定分开记录。
+- 验收规则、测试集和指标分母在看到最终结果前冻结。
+- 所有重要结论能够回到来源、版本、运行记录和批准人。
+- 口头新增需求先进入变更台账，再评估范围、周期、费用和风险。
+- 不因结果不好删除失败样本、拒答或异常。
+- 不承诺无法控制的排名、推荐、ROI 或模型行为。
+- 公开仓库不提交客户名称、密钥、内部地址和未脱敏数据。
+
+## 目录说明
+
+每个 Skill 使用三层结构：
+
+```text
+SKILL.md            # 触发、流程、边界和路由
+references/         # 按需读取的方法、评分卡和专业模板
+assets/ + scripts/  # 可复制的项目文件和确定性自动化
+```
 
 ## 作者
 

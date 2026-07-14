@@ -1,6 +1,6 @@
 ---
 name: engineer-geo-evidence
-description: 为一个品牌、产品或机构建立可复核的 GEO 证据资产与测量计划。适用于 Prompt Universe、AI 答案基线、证据缺口、证据页、提及与引用监测、实验、风险治理和服务商验收；不用于单篇文章代写、传统 SEO 排名诊断或保证 AI 推荐结果。
+description: 为一个品牌、产品或机构建立可复核的 GEO 证据资产与测量计划。适用于 Prompt Universe、AI 答案基线、证据缺口、证据页、提及与引用监测、实验、正式企业 GEO 项目、风险治理和服务商验收；不用于单篇文章代写、传统 SEO 排名诊断或保证 AI 推荐结果。
 ---
 
 # GEO 证据工程
@@ -54,6 +54,17 @@ GEO 要处理的是一套证据系统，里面包括问题、事实、来源、�
 
 没有基线数据时，将文档标记为“测量设计”，不要把假设写成审计结论。
 
+## 商用项目写入
+
+若当前项目由 `deliver-enterprise-ai-engagement` 管理，先确认项目档案中的 `track: geo`，再将方案拆入：
+
+- `02-solution-design/prompt-universe.md`：问题来源、分类、固定回归集和覆盖缺口；
+- `02-solution-design/evidence-register.md`：事实主张、来源、有效期、允许与禁用表达；
+- `02-solution-design/baseline-and-experiment.md`：采样协议、前端验收、后端观察和实验变量；
+- `02-solution-design/geo-governance.md`：事实更新、风险、供应商验收和资产归属。
+
+原始平台回答、引用和运行条件登记到 `99-evidence`，不得只保留汇总分数。完成后更新风险决策台账与交付台账，并运行总控 Skill 的 `validate_engagement.py --stage design`。
+
 ## 边界
 
 - 不保证固定排名、提及、引用、推荐或销量。
@@ -63,3 +74,4 @@ GEO 要处理的是一套证据系统，里面包括问题、事实、来源、�
 - 不混淆搜索可见性、来源入选、内容吸收和最终提及。
 - 不用后端代理分数替代真实平台的前端验收结果。
 - 不把观察到的相关性描述成因果效果。
+- 正式客户项目不脱离 `deliver-enterprise-ai-engagement` 的采样、变更和验收机制。

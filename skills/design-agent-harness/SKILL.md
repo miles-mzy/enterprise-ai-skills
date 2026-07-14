@@ -1,6 +1,6 @@
 ---
 name: design-agent-harness
-description: 把一条已经明确的业务流程编译成 Agent 可执行、可验证、可恢复的 Harness 规格，包含法典、角色、工具、权限、状态、判定阶梯、人工门和死亡条款。适用于 Agent 原型生产化、复杂工作流治理、执行与评审分离、工具调用风险、多 Agent 边界和 Loop 可靠性设计。不用于需求尚未明确的项目、泛泛介绍 Agent，或直接替用户执行生产操作。
+description: 把一条已经明确的业务流程编译成 Agent 可执行、可验证、可恢复的 Harness 规格，包含法典、角色、工具、权限、状态、判定阶梯、人工门和死亡条款。适用于 Agent 原型生产化、复杂工作流治理、正式客户项目的 Agent 方案阶段、执行与评审分离、工具调用风险、多 Agent 边界和 Loop 可靠性设计。不用于需求尚未明确的项目、泛泛介绍 Agent，或直接替用户执行生产操作。
 ---
 
 # Agent Harness 设计
@@ -118,6 +118,19 @@ description: 把一条已经明确的业务流程编译成 Agent 可执行、可
 
 规格必须包含影子运行、建议模式、审批执行、有限自治和日落审查五个阶段。
 
+## 商用项目写入
+
+若当前项目由 `deliver-enterprise-ai-engagement` 管理，先确认项目档案中的 `track: agent`，再将规格拆入：
+
+- `02-solution-design/workflow-contract.md`：业务对象、角色、状态和异常；
+- `02-solution-design/agent-law-and-permissions.md`：根本法、判断法典、工具和审批；
+- `02-solution-design/runtime-and-recovery.md`：循环、事件轨迹、重试、Checkpoint 和降级；
+- `02-solution-design/validation-ladder.md`：确定性检查、模型评审、人工裁决和自治门槛。
+
+工具权限、不可逆动作和验收标准必须由客户指定人员确认。完成后更新风险决策台账和交付台账，并运行总控 Skill 的 `validate_engagement.py --stage design`。
+
+试点运行时，每个样本写入 `run-log.md`。不能只保存最终输出或 Agent 自己的成功总结。
+
 ## 三类法
 
 - 根：极少、稳定、违反即停止。
@@ -161,3 +174,4 @@ description: 把一条已经明确的业务流程编译成 Agent 可执行、可
 - 不盲目重试写操作。
 - 不静默修改法典。
 - 不承诺系统搭完后无需维护；Harness 从上线时就开始熵增。
+- 正式客户项目不脱离 `deliver-enterprise-ai-engagement` 的阶段门禁单独上线。
